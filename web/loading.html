@@ -1,0 +1,72 @@
+<style>
+#game-loading {
+  --load-background: radial-gradient(ellipse at 50% 42%, #123a34, #021717 72%);
+  --load-text: #fff0c9;
+}
+#game-loading .load-art {
+  display: flex;
+  gap: 11px;
+  padding: 12px;
+  border: 1px dashed #bb935f;
+}
+#game-loading .load-art i {
+  position: relative;
+  width: 18px;
+  height: 18px;
+  animation: loom-stitch 1.35s ease-in-out infinite both;
+}
+#game-loading .load-art i:nth-child(2) { animation-delay: .18s; }
+#game-loading .load-art i:nth-child(3) { animation-delay: .36s; }
+#game-loading .load-art i::before,
+#game-loading .load-art i::after {
+  content: "";
+  position: absolute;
+  top: 8px;
+  inset-inline: -1px;
+  height: 3px;
+  border-radius: 2px;
+  background: #eab879;
+  transform: rotate(45deg);
+}
+#game-loading .load-art i::after { transform: rotate(-45deg); }
+@keyframes loom-stitch {
+  0%, 100% { opacity: .35; transform: translateY(2px); }
+  40% { opacity: 1; transform: translateY(-2px); }
+}
+#game-loading {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 24px;
+  padding: 24px;
+  background: var(--load-background);
+  color: var(--load-text);
+  text-align: center;
+  font: 1.15rem/1.35 Georgia, serif;
+  letter-spacing: .035em;
+}
+#game-loading p { margin: 0; }
+#game-loading button {
+  padding: .5em 1.1em;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+#game-loading.load-failed .load-art { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  #game-loading .load-art,
+  #game-loading .load-art i { animation: none; }
+}
+</style>
+<div id="game-loading" data-surface="#stage" data-images="cloth.png fox.png winter.png" data-fonts="Yeseva Alegreya Caps">
+  <div class="load-art" aria-hidden="true"><i></i><i></i><i></i></div>
+  <p role="status">Loading The Fox and the Loom…</p>
+  <button type="button" hidden>Retry</button>
+</div>
+<script defer src="loading.js"></script>
