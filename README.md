@@ -1,5 +1,7 @@
 # The Fox and the Loom
 
+![The Fox and the Loom gameplay screenshot](Weaving.png)
+
 Open **The Fox and the Loom.app** on macOS. Everything runs offline. Progress, undo history and the sound setting save locally. The tale lets you reread unlocked chapters. New game asks for confirmation before replacing your journey.
 
 Read rows from the left and columns from above. Each number is the length of one continuous group of stitches. Leave at least one blank between groups. The picture appears when all stitches are correct. Marking empty squares is optional.
