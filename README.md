@@ -1,5 +1,7 @@
 # The Fox and the Loom
 
+[Play in browser](https://raresportan.github.io/loom/)
+
 ![The Fox and the Loom gameplay screenshot](Weaving.png)
 
 Open **The Fox and the Loom.app** on macOS. Everything runs offline. Progress, undo history and the sound setting save locally. The tale lets you reread unlocked chapters. New game asks for confirmation before replacing your journey.
