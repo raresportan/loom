@@ -1,5 +1,7 @@
 # The Fox and the Loom
 
+A nonogram puzzle game told as a folk tale: stitch pictures from number clues to unlock the next part of the story.
+
 [Play in browser](https://raresportan.github.io/loom/)
 
 ![The Fox and the Loom gameplay screenshot](Weaving.png)
