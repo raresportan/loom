@@ -1,0 +1,72 @@
+<!doctype html><meta charset=utf-8>
+<style>
+@font-face{font-family:Yeseva;src:url(fonts/yeseva-one-latin-400-normal.woff2)}
+@font-face{font-family:Alegreya;src:url(fonts/alegreya-latin-400-normal.woff2)}
+@font-face{font-family:Caps;src:url(fonts/alegreya-sc-latin-400-normal.woff2)}
+*{box-sizing:border-box;-webkit-user-select:none}
+body{margin:0;background:#021717;color:#fff0c9;font:29px/1.26 Alegreya;overflow:hidden}
+#stage{width:1440px;height:900px;position:absolute;top:50%;left:50%;overflow:hidden;background:center/cover url(cloth.png)}
+main{position:absolute;inset:0;animation:open .45s}
+@keyframes open{from{opacity:0}to{opacity:1}}
+@keyframes closeup{to{transform:scale(1.055)}}
+.cover:before{content:'';position:absolute;inset:0;background:center/cover url(fox.png);animation:closeup 13s ease-out both}
+.end:before{background-image:url(winter.png)}
+.cover:after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,#001617aa,transparent 58%)}
+.end:after{background:linear-gradient(90deg,#001617ee,#001617b0 39%,transparent 73%)}
+.cover article{position:absolute;z-index:1;left:48px;top:50%;width:530px;text-align:center;transform:translateY(-50%);text-shadow:0 3px 14px #001c1a}
+h1,h2,h3,p{margin:0;font-weight:400}
+h1,h2,h3{font-family:Yeseva;line-height:1.04}
+h1{font-size:114px;letter-spacing:-4px;margin:12px 0 42px}
+h1 i{display:block;color:#ffca66;font:39px Caps;letter-spacing:5px}
+h2{font-size:49px;margin:18px 0 23px}
+h3{font-size:38px}
+p{margin:16px 0}
+small,button{font:23px Caps;letter-spacing:1.6px;color:#ffcf77}
+button{cursor:pointer;background:transparent;border:none;padding:9px 16px}
+button:hover,button.active{color:#fff3cb;text-decoration:underline;text-underline-offset:6px}
+button:focus-visible{outline:2px solid #ffc765}
+.primary{padding:13px 36px;color:#fff3c9;background:#ad381e;outline:1px dashed #ffc678;outline-offset:-6px;border-radius:4px;box-shadow:0 5px 12px #00121580}
+.primary:hover{background:#ce4928;text-decoration:none}
+.cover nav{margin-top:20px}
+.cover p{font-size:30px}
+#music{position:absolute;right:32px;bottom:20px;background:#041e1de0;border-radius:30px;font-size:19px;z-index:4}
+main:not(.cover){background:linear-gradient(90deg,transparent 0%,#001f1ce6 8%,#001f1c66 29%,transparent 42%)}
+aside{position:absolute;left:114px;width:454px;top:48%;transform:translateY(-50%)}
+aside p{font-size:29px}
+aside .status{font-size:24px;color:#fadca6;line-height:1.24;min-height:90px}
+.divider{height:20px;margin:26px 0;background:linear-gradient(90deg,#d39043,transparent) left center/100% 1px no-repeat}
+.divider:before{content:'✦';position:relative;top:-10px;color:#f8bf5c;background:#052925;padding-right:10px}
+footer{position:absolute;left:97px;bottom:46px}
+footer button{font-size:22px}
+.tools{display:flex;gap:12px;margin:18px 0 14px}
+.tools button{border:1px solid #a48a56;border-radius:4px;letter-spacing:.6px}
+.tools .active{background:#ffdf9a;color:#40201b;text-decoration:none}
+#frame{position:absolute;left:616px;top:107px;width:690px;height:690px;display:grid;place-items:center;filter:drop-shadow(0 10px 12px #0006)}
+#frame:before,#frame:after{content:'';position:absolute;left:-32px;right:-32px;height:39px;border-radius:17px;background:linear-gradient(90deg,#301b14,#ac5d29 2%,transparent 4% 96%,#ac5d29 98%,#301b14),repeating-linear-gradient(2deg,#50271322 0 2px,transparent 3px 7px),linear-gradient(#562911,#cd7936 18%,#f2ad5b 32%,#9a4823 60%,#522414 90%);box-shadow:0 5px 10px #0006;z-index:2}
+#frame:before{top:-22px}#frame:after{bottom:-22px}
+.linen{position:absolute;inset:0 9px;background:repeating-linear-gradient(0deg,#6947190d 0 2px,transparent 2px 4px),repeating-linear-gradient(90deg,#fff9e833 0 2px,transparent 2px 5px),linear-gradient(#976539,#f5dba0 6%,#ffedc3 43%,#f7dca7 94%,#926039);display:grid;place-items:center}
+.linen:before{content:'';position:absolute;inset:0 11px;border-inline:2px dashed #af593885;pointer-events:none}
+#board{display:grid;touch-action:none;position:relative;color:#3b2720;font:bold var(--digit) Alegreya}
+.number{display:flex;justify-content:flex-end;align-items:center;gap:6px;padding-right:10px;line-height:1.02}
+.vertical{flex-direction:column;padding:0 0 10px;gap:0}
+.met{color:#51755d;opacity:.63}
+.number.focus{color:#ad381e;background:#f8b45766}
+.square{position:relative;border:solid #a48559;border-width:0 1px 1px 0;cursor:crosshair;background:#fff2cf38}
+.square:hover{background:#ffbc5f99;box-shadow:inset 0 0 0 2px #c96828}
+.square.mark:after{content:'×';font:normal calc(var(--unit)*.52)/1 Georgia;color:#355967;position:absolute;inset:0;display:grid;place-items:center}
+.square.sewn:before,.square.sewn:after{content:'';position:absolute;left:-6%;width:112%;height:27%;top:36%;transform:rotate(45deg);border-radius:50%;background:repeating-linear-gradient(85deg,#fff9 0 1px,transparent 1px 4px),linear-gradient(#641d12,var(--yarn,#bb301a) 30%,var(--yarn,#bb301a) 68%,#5a2415);box-shadow:0 2px 3px #38110f77}
+.square.sewn:after{transform:rotate(-45deg)}
+.square.tip{outline:4px solid #057e79;outline-offset:-4px}
+.stamp{display:grid;place-items:center;color:#ab4221;font-size:39px}
+.complete .number,.complete .stamp{display:none}
+.complete .square{border:none!important;background:none;cursor:default}
+.complete #board{animation:open 1s}
+dialog{background:#062825;color:#fff0c9;width:min(760px,88vw);font: min(27px,3.8vh)/1.3 Alegreya;padding:4vh;border:1px solid #e6b661;box-shadow:0 15px 70px #0009}
+dialog::backdrop{background:#001211c9;backdrop-filter:blur(4px)}
+dialog h3{font-size:1.45em}dialog button{font-size:.84em}
+dialog .line{display:flex;gap:8px;align-items:center;color:#ffd178}
+.line b{width:1.25em;height:1.25em;background:#f9ddad;text-align:center;color:#a52e16}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.cover:before{animation:none}}
+</style>
+<div id="stage"><div id="view"></div><button id="music" data-act="sound"></button><dialog></dialog></div>
+<script>window.onerror=(m,u,l)=>window.report=m+' '+l</script><script src=tale.js></script><script src=thread.js></script><script src=game.js></script>
